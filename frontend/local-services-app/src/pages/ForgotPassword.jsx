@@ -136,9 +136,9 @@ function ForgotPassword() {
                     <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
                       <Mail className="w-10 h-10 text-green-600" />
                     </div>
-                    <h3 className="text-lg font-semibold text-slate-900 mb-2">Check Your Email!</h3>
+                    <h3 className="text-lg font-semibold text-slate-900 mb-2">Reset Request Received</h3>
                     <p className="text-sm text-slate-600 mb-4">
-                      We've sent a password reset link to:
+                      If an account exists for this address, you’ll receive a reset link:
                     </p>
                     <p className="font-semibold text-violet-600 text-sm bg-violet-50 py-2 px-4 rounded-lg inline-block">
                       {email}

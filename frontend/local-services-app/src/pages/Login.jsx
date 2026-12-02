@@ -163,16 +163,16 @@ setTimeout(() => {
 
               <div className="flex gap-8 pt-4">
                 <div>
-                  <div className="text-3xl font-bold bg-gradient-to-r from-violet-600 to-purple-600 text-transparent bg-clip-text">10K+</div>
-                  <div className="text-sm text-slate-600 font-medium">Happy Users</div>
+                  <div className="text-3xl font-bold bg-gradient-to-r from-violet-600 to-purple-600 text-transparent bg-clip-text">Browse</div>
+                  <div className="text-sm text-slate-600 font-medium">Local services</div>
                 </div>
                 <div>
-                  <div className="text-3xl font-bold bg-gradient-to-r from-violet-600 to-purple-600 text-transparent bg-clip-text">24/7</div>
-                  <div className="text-sm text-slate-600 font-medium">Support</div>
+                  <div className="text-3xl font-bold bg-gradient-to-r from-violet-600 to-purple-600 text-transparent bg-clip-text">Manage</div>
+                  <div className="text-sm text-slate-600 font-medium">Your bookings</div>
                 </div>
                 <div>
-                  <div className="text-3xl font-bold bg-gradient-to-r from-violet-600 to-purple-600 text-transparent bg-clip-text">100%</div>
-                  <div className="text-sm text-slate-600 font-medium">Secure</div>
+                  <div className="text-3xl font-bold bg-gradient-to-r from-violet-600 to-purple-600 text-transparent bg-clip-text">Connect</div>
+                  <div className="text-sm text-slate-600 font-medium">With providers</div>
                 </div>
               </div>
             </div>

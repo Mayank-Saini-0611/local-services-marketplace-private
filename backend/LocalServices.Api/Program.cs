@@ -71,6 +71,7 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 
 // 4. Application Services
 builder.Services.AddScoped<JwtService>();
+builder.Services.AddHttpClient("TransactionalEmail", client => client.Timeout = TimeSpan.FromSeconds(15));
 builder.Services.AddScoped<EmailService>();
 builder.Services.AddScoped<CloudinaryService>();
 builder.Services.AddScoped<NotificationService>();
