@@ -210,6 +210,7 @@ app.MapMethods("/api/categories", new[] { "HEAD" }, async (AppDbContext db) =>
     }
 });
 
+
 // Hubs and Endpoints
 app.MapControllers();
 app.MapHub<NotificationHub>("/notificationHub");
