@@ -1,4 +1,4 @@
-﻿using LocalServices.Api.Data;
+using LocalServices.Api.Data;
 using LocalServices.Api.DTOs;
 using LocalServices.Api.Models;
 using LocalServices.Api.Services;
@@ -52,13 +52,11 @@ namespace LocalServices.Api.Controllers
             if (booking.CustomerId != userId.Value)
                 return Forbid();
 
-            var keyId = _configuration["Razorpay:KeyId"];
-            var keySecret = _configuration["Razorpay:KeySecret"];
+            var keyId = _configuration["Razorpay:KeyId"]?.Trim();
+            var keySecret = _configuration["Razorpay:KeySecret"]?.Trim();
 
             if (string.IsNullOrEmpty(keyId) || string.IsNullOrEmpty(keySecret))
                 return BadRequest(new { message = "Razorpay credentials not configured on backend." });
-
-            var client = new RazorpayClient(keyId, keySecret);
 
             // Amount in paise (Razorpay handles integers: 500 INR = 50000 paise)
             int amountInPaise = (int)Math.Round(booking.Listing!.Price * 100);
@@ -71,8 +69,20 @@ namespace LocalServices.Api.Controllers
                 { "payment_capture", 1 } // Auto capture payment
             };
 
-            Razorpay.Api.Order order = client.Order.Create(options);
-            string razorpayOrderId = order["id"].ToString();
+            string razorpayOrderId;
+            try
+            {
+                var client = new RazorpayClient(keyId, keySecret);
+                var order = client.Order.Create(options);
+                razorpayOrderId = order["id"].ToString();
+            }
+            catch (Exception ex)
+            {
+                HttpContext.RequestServices.GetRequiredService<ILogger<PaymentsController>>()
+                    .LogWarning("Razorpay order creation failed ({ErrorType}) for booking {BookingId}",
+                        ex.GetType().Name, booking.Id);
+                return StatusCode(502, new { message = "Razorpay could not create the payment order. Try again later or contact support." });
+            }
 
             // Save or update payment record in DB
             var existingPayment = await _context.Payments.FirstOrDefaultAsync(p => p.BookingId == booking.Id);
@@ -123,7 +133,7 @@ namespace LocalServices.Api.Controllers
             var userId = GetCurrentUserId();
             if (userId == null) return Unauthorized();
 
-            var keySecret = _configuration["Razorpay:KeySecret"];
+            var keySecret = _configuration["Razorpay:KeySecret"]?.Trim();
             if (string.IsNullOrEmpty(keySecret))
                 return BadRequest(new { message = "Razorpay secret key not configured." });
 

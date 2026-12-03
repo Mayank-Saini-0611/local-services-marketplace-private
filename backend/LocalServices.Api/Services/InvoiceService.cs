@@ -29,7 +29,7 @@ namespace LocalServices.Api.Services
                     page.Size(PageSizes.A4);
                     page.Margin(35);
                     page.PageColor(Colors.White);
-                    page.DefaultTextStyle(x => x.FontSize(10).FontFamily("Arial").FontColor("#1e293b"));
+                    page.DefaultTextStyle(x => x.FontSize(10).FontFamily("DejaVu Sans").FontColor("#1e293b"));
 
                     // 1. HEADER SECTION
                     page.Header().Row(row =>

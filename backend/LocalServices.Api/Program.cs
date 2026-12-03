@@ -71,6 +71,7 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 
 // 4. Application Services
 builder.Services.AddScoped<JwtService>();
+builder.Services.AddHttpClient("TransactionalEmail", client => client.Timeout = TimeSpan.FromSeconds(15));
 builder.Services.AddScoped<EmailService>();
 builder.Services.AddScoped<CloudinaryService>();
 builder.Services.AddScoped<NotificationService>();
@@ -208,31 +209,6 @@ app.MapMethods("/api/categories", new[] { "HEAD" }, async (AppDbContext db) =>
         return Results.StatusCode(503);
     }
 });
-
-
-app.MapGet("/api/debug/pdf-test", () =>
-{
-    QuestPDF.Settings.License = QuestPDF.Infrastructure.LicenseType.Community;
-
-    var stream = new MemoryStream();
-
-    Document.Create(container =>
-    {
-        container.Page(page =>
-        {
-            page.Size(PageSizes.A4);
-            page.Content()
-                .Padding(40)
-                .Text("PDF FONT TEST - Local Services Marketplace")
-                .FontSize(24);
-        });
-    }).GeneratePdf(stream);
-
-    stream.Position = 0;
-
-    return Results.File(stream, "application/pdf", "pdf-test.pdf");
-});
-
 
 
 // Hubs and Endpoints

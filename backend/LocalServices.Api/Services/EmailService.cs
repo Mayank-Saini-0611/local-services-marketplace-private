@@ -1,3 +1,5 @@
+using System.Net.Http.Headers;
+using System.Net.Http.Json;
 ﻿using MailKit.Net.Smtp;
 using MailKit.Security;
 using MimeKit;
@@ -6,13 +8,15 @@ namespace LocalServices.Api.Services
 {
     public class EmailService
     {
+        private readonly IHttpClientFactory _httpClientFactory;
         private readonly IConfiguration _configuration;
         private readonly ILogger<EmailService> _logger;
 
-        public EmailService(IConfiguration configuration, ILogger<EmailService> logger)
+        public EmailService(IConfiguration configuration, ILogger<EmailService> logger, IHttpClientFactory httpClientFactory)
         {
             _configuration = configuration;
             _logger = logger;
+            _httpClientFactory = httpClientFactory;
         }
 
         public async Task SendEmailAsync(string toEmail, string toName, string subject, string htmlBody)
@@ -23,6 +27,33 @@ namespace LocalServices.Api.Services
                 var senderEmail = emailSettings["SenderEmail"];
                 var senderPassword = emailSettings["SenderPassword"];
                 var senderName = emailSettings["SenderName"];
+                var resendApiKey = emailSettings["ResendApiKey"];
+                if (!string.IsNullOrWhiteSpace(resendApiKey))
+                {
+                    if (string.IsNullOrWhiteSpace(senderEmail))
+                    {
+                        _logger.LogWarning("Resend configured without a sender address");
+                        return;
+                    }
+
+                    using var request = new HttpRequestMessage(HttpMethod.Post, "https://api.resend.com/emails");
+                    request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", resendApiKey);
+                    request.Content = JsonContent.Create(new
+                    {
+                        from = new MailboxAddress(senderName ?? "Local Services Marketplace", senderEmail).ToString(),
+                        to = new[] { toEmail },
+                        subject,
+                        html = htmlBody
+                    });
+                    using var http = _httpClientFactory.CreateClient("TransactionalEmail");
+                    using var response = await http.SendAsync(request);
+                    if (response.IsSuccessStatusCode)
+                        _logger.LogInformation("Resend accepted transactional email");
+                    else
+                        _logger.LogError("Resend rejected transactional email with HTTP {StatusCode}", (int)response.StatusCode);
+                    return;
+                }
+
                 var smtpServer = emailSettings["SmtpServer"];
                 var smtpPort = int.Parse(emailSettings["SmtpPort"] ?? "587");
 

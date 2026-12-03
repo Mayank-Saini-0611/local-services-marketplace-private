@@ -24,7 +24,7 @@ RUN apt-get update \
         fonts-dejavu-core \
         fonts-liberation \
     && rm -rf /var/lib/apt/lists/*
-    
+
 
 ENV ASPNETCORE_URLS=http://+:10000
 

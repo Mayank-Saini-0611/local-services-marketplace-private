@@ -43,8 +43,12 @@ export const bookingApi = {
       responseType: 'blob', // Required for binary PDF downloading
     });
     
-    // Create blob link and trigger automatic browser download
-    const blob = new Blob([response.data], { type: 'application/pdf' });
+    const blob = response.data;
+    const signature = await blob.slice(0, 5).text();
+    if (signature !== '%PDF-') {
+      throw new Error('The server did not return a valid invoice PDF.');
+    }
+
     const url = window.URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;

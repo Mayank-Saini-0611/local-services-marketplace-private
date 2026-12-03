@@ -144,7 +144,7 @@ setTimeout(() => {
             <div className="text-left mt-4 space-y-4 w-full max-w-md">
               <div className="inline-flex items-center gap-2 px-4 py-2 bg-white/60 backdrop-blur-md rounded-full border border-violet-200 shadow-sm">
                 <Sparkles className="w-4 h-4 text-amber-500" />
-                <span className="text-sm font-semibold text-slate-700">Join 10,000+ users</span>
+                <span className="text-sm font-semibold text-slate-700">Join the marketplace</span>
               </div>
               
               <h1 className="text-4xl xl:text-5xl font-bold leading-tight text-slate-900">
@@ -161,16 +161,16 @@ setTimeout(() => {
 
               <div className="flex gap-8 pt-4">
                 <div>
-                  <div className="text-3xl font-bold bg-gradient-to-r from-violet-600 to-purple-600 text-transparent bg-clip-text">500+</div>
-                  <div className="text-sm text-slate-600 font-medium">Providers</div>
+                  <div className="text-3xl font-bold bg-gradient-to-r from-violet-600 to-purple-600 text-transparent bg-clip-text">Find</div>
+                  <div className="text-sm text-slate-600 font-medium">Local providers</div>
                 </div>
                 <div>
-                  <div className="text-3xl font-bold bg-gradient-to-r from-violet-600 to-purple-600 text-transparent bg-clip-text">15+</div>
-                  <div className="text-sm text-slate-600 font-medium">Categories</div>
+                  <div className="text-3xl font-bold bg-gradient-to-r from-violet-600 to-purple-600 text-transparent bg-clip-text">Explore</div>
+                  <div className="text-sm text-slate-600 font-medium">Service categories</div>
                 </div>
                 <div>
-                  <div className="text-3xl font-bold bg-gradient-to-r from-violet-600 to-purple-600 text-transparent bg-clip-text">4.9★</div>
-                  <div className="text-sm text-slate-600 font-medium">Rating</div>
+                  <div className="text-3xl font-bold bg-gradient-to-r from-violet-600 to-purple-600 text-transparent bg-clip-text">Offer</div>
+                  <div className="text-sm text-slate-600 font-medium">Your services</div>
                 </div>
               </div>
             </div>
