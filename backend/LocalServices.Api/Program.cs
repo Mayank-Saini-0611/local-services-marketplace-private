@@ -209,6 +209,32 @@ app.MapMethods("/api/categories", new[] { "HEAD" }, async (AppDbContext db) =>
     }
 });
 
+
+app.MapGet("/api/debug/pdf-test", () =>
+{
+    QuestPDF.Settings.License = QuestPDF.Infrastructure.LicenseType.Community;
+
+    var stream = new MemoryStream();
+
+    Document.Create(container =>
+    {
+        container.Page(page =>
+        {
+            page.Size(PageSizes.A4);
+            page.Content()
+                .Padding(40)
+                .Text("PDF FONT TEST - Local Services Marketplace")
+                .FontSize(24);
+        });
+    }).GeneratePdf(stream);
+
+    stream.Position = 0;
+
+    return Results.File(stream, "application/pdf", "pdf-test.pdf");
+});
+
+
+
 // Hubs and Endpoints
 app.MapControllers();
 app.MapHub<NotificationHub>("/notificationHub");
